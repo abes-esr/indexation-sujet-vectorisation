@@ -13,3 +13,10 @@ pandas>=2.0.0
 
 # Utilitaires & Configuration
 python-dotenv>=1.0.0
+
+# OpenTelemetry
+opentelemetry-distro
+opentelemetry-exporter-otlp-proto-grpc
+opentelemetry-instrumentation-fastapi
+opentelemetry-instrumentation-httpx
+opentelemetry-instrumentation-logging
