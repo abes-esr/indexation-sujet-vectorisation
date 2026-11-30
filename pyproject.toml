@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "indexation-sujet-vectorisation"
-version = "0.0.0"
+version = "0.1.1-SNAPSHOT"
 description = "Service de vectorisation RAMEAU et alimentation Qdrant"
 authors = ["ABES"]
 readme = "README.md"
