@@ -51,4 +51,4 @@ HEALTHCHECK --interval=30s --timeout=10s --start-period=15s --retries=3 \
     CMD curl -f http://localhost:8100/health || exit 1
 
 # Commande par défaut : lancement du web service FastAPI
-CMD ["uvicorn", "load_qdrant_ws:app", "--host", "0.0.0.0", "--port", "8100"]
+CMD ["opentelemetry-instrument", "uvicorn", "load_qdrant_ws:app", "--host", "0.0.0.0", "--port", "8100"]
