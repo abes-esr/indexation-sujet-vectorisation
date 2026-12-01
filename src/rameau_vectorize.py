@@ -91,7 +91,7 @@ def launch(action_in, conceptsORchains, alias_model, avec_these, csv_filename_in
     print(cwd)
 
     # Répertoire de stockage des fichiers .pkl et .ini (standardisé à /app/data/pkl)
-    pkl_dir = '/app/data/pkl'
+    pkl_dir = getattr(config, "PKL_DIR", "/app/data/pkl")
     try:
         os.makedirs(pkl_dir, exist_ok=True)
     except OSError:
@@ -242,7 +242,7 @@ def launch(action_in, conceptsORchains, alias_model, avec_these, csv_filename_in
         
         
         def encode_concepts(text):
-            res = text.replace(' -- ',';') 
+            res = text.replace(' -- ','||') 
             return res
         
         columns = ['PPN','THESE','TITRE','RESUME','RAMEAU','lang']
@@ -272,7 +272,7 @@ def launch(action_in, conceptsORchains, alias_model, avec_these, csv_filename_in
             training_data['RAMEAU'] = training_data['RAMEAU'].apply(encode_concepts)
         training_data['TITRE'] = training_data['TITRE'].apply(lambda x: x.replace("\x98","").replace("\x9c", ""))
         def encode_special(text):
-            res = text.replace('_','#u#').replace('"','#d#').replace('\'','#c#').replace(' ','_').replace(',','_').replace(';',',') 
+            res = text.replace('_','#u#').replace('"','#d#').replace('\'','#c#').replace(' ','_').replace(',','_').replace('||',',') 
             return res
         training_data['RAMEAU'] = training_data['RAMEAU'].apply(encode_special)
         training_data["DESCR"] = training_data['TITRE'].astype(str) +", "+ training_data["RESUME"]
