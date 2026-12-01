@@ -133,10 +133,10 @@ def launch(action_in, conceptsORchains, alias_model, avec_these, csv_filename_in
     nb_lots_de_moyenne=100
     
     # Nom de base des collections Qdrant et des fichiers .pkl/.ini.
-    # 'all' conserve le nom historique (compatibilité iar-api) ; 'fr' insère '_fr' AVANT avec_these
+    # Suffixe de langue inséré AVANT avec_these : '_fr' (notices en français) ou '_alllangs' (toutes langues),
     # pour que les glob 'df_xxx_'+RameauVectors+'*.pkl' d'une variante ne capturent jamais
     # les fichiers d'une autre variante tournant en parallèle sur le même volume.
-    lang_tag = '_fr' if lang == 'fr' else ''
+    lang_tag = '_fr' if lang == 'fr' else '_alllangs'
     vectors_name = conceptsORchains+'_'+alias_model+lang_tag+'_'+avec_these
 
     bibprepared_filename = train_filename+"_"+vectors_name
