@@ -69,7 +69,7 @@ Le projet INDEXATION_SUJET est composé de plusieurs modules complémentaires h�
 ### Flux sortants :
 
 - **Points vectoriels et métadonnées vers Qdrant** (port `6333`) :
-  - Ingestion gRPC / REST par lots dans les collections vectorielles cibles (ex. `concepts_allMin_only_mono`).
+  - Ingestion gRPC / REST par lots dans les collections vectorielles cibles (ex. `concepts_allMin_fr_only_mono`).
   - Chaque point contient : un identifiant numérique, un vecteur dense moyenné normalisé, et un payload associant le libellé de la vedette-matière RAMEAU.
 - **Fichiers de persistance et archives vectorielles** :
   - Fichiers sérialisés NumPy / Pandas [`volumes/pkl/archive_*.pkl`](./volumes/pkl/) servant de point de restauration rapide ou de base de calcul incrémental.
@@ -154,7 +154,7 @@ python src/rameau_vectorize.py --action init --conceptsORchains concepts --alias
 #### Règles de gestion appliquées par le script :
 
 1. **Nommage standardisé de la collection Qdrant** :  
-   La collection créée dans Qdrant adopte la nomenclature stricte `{conceptsORchains}_{alias_model}_{avec_these}` (exemple : `concepts_allMin_only_mono`).
+   La collection créée dans Qdrant adopte la nomenclature stricte `{conceptsORchains}_{alias_model}_{fr|alllangs}_{avec_these}` (exemples : `concepts_allMin_fr_only_mono`, `concepts_allMin_alllangs_only_mono`). Ce nom est aussi le nom du modèle à passer à iar-api (`models=`).
 2. **Garde-fou anti-écrasement (`INDEXATION_SUJET_QDRANT_MIN_VECTORS`)** :  
    Si le nombre de vecteurs générés est inférieur au seuil minimal (configuré à 1 000 en production, ajustable pour les tests), l'ingestion est immédiatement interrompue afin de ne pas vider une collection opérationnelle suite à un export CSV corrompu.
 3. **Quantification scalaire INT8** :  
@@ -227,9 +227,9 @@ Le diagramme suivant détaille le cycle de transformation de la donnée au sein 
 │                                                                                        │
 │  ┌─────────────────────────────────┐       ┌────────────────────────────────────────┐  │
 │  │       Collections RAMEAU        │       │             Optimisations              │  │
-│  │ • concepts_allMin_only_mono     │       │ • Quantification INT8 (always_ram)     │  │
-│  │ • concepts_distiluse_only_mono  │       │ • Stockage vecteurs sur disque         │  │
-│  │ • concepts_e5-large_only_mono   │       │ • Snapshots binaires de sauvegarde     │  │
+│  │ • 12 collections                │       │ • Quantification INT8 (always_ram)     │  │
+│  │ {concepts|chains}_{modèle}      │       │ • Stockage vecteurs sur disque         │  │
+│  │ _{fr|alllangs}_only_mono        │       │ • Snapshots binaires de sauvegarde     │  │
 │  └─────────────────────────────────┘       └────────────────────────────────────────┘  │
 └───────────────────────────────────────────┬────────────────────────────────────────────┘
                                             │ Métriques, Logs & Dashboard
@@ -483,9 +483,9 @@ Le pipeline de vectorisation garantit l'isolation de ces notices afin de préser
 
 Les dimensions des collections Qdrant créées doivent strictement correspondre aux spécifications des modèles :
 
-- `concepts_allMin_only_mono` : **384** dimensions.
-- `concepts_distiluse_only_mono` : **512** dimensions.
-- `concepts_e5-large_only_mono` : **1024** dimensions.
+- `*_allMin_*` : **384** dimensions.
+- `*_distiluse_*` : **512** dimensions.
+- `*_e5-large_*` : **1024** dimensions.
 
 #### Procédure de test rapide sur échantillon réduit :
 
